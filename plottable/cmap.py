@@ -58,16 +58,4 @@ def centered_cmap(
     Returns:
         Callable: Callable that takes a float as an argument and returns an rgba value.
     """
-
-    if center is None:
-        center = s.median()
-
-    _std = s.std()
-
-    vmin = center - num_stds * _std
-    vmax = center + num_stds * _std
-
-    norm = TwoSlopeNorm(vcenter=center, vmin=vmin, vmax=vmax)
-    m = matplotlib.cm.ScalarMappable(norm=norm, cmap=cmap)
-
-    return m.to_rgba
+    pass

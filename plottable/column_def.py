@@ -103,7 +103,7 @@ class ColumnDefinition:
         Returns:
             Dict[str, Any]: Dictionary of Column Attributes.
         """
-        return asdict(self)
+        pass
 
     def _as_non_none_dict(self) -> Dict[str, Any]:
         """Returns the attributes as a dictionary, filtering out
@@ -112,7 +112,7 @@ class ColumnDefinition:
         Returns:
             Dict[str, Any]: Dictionary of Column Attributes.
         """
-        return _filter_none_values(asdict(self))
+        pass
 
 
 # abbreviated name to reduce writing

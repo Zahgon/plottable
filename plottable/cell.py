@@ -41,11 +41,11 @@ class Cell:
 
     @property
     def x(self) -> float:
-        return self.xy[0]
+        pass
 
     @property
     def y(self) -> float:
-        return self.xy[1]
+        pass
 
     def __repr__(self) -> str:
         return f"Cell({self.xy}, {self.width}, {self.height})"
@@ -103,7 +103,7 @@ class TableCell(Cell):
         self.rectangle_patch = Rectangle(xy, **self.rect_kw)
 
     def draw(self):
-        self.ax.add_patch(self.rectangle_patch)
+        pass
 
     def __repr__(self) -> str:
         return f"TableCell(xy={self.xy}, row_idx={self.index[0]}, col_idx={self.index[1]})"  # noqa
@@ -167,27 +167,16 @@ class SubplotCell(TableCell):
         self.draw()
 
     def plot(self):
-        self._plot_fn(self.axes_inset, self.content, **self._plot_kw)
+        pass
 
     def make_axes_inset(self):
-        rect_fig_coords = self._get_rectangle_bounds()
-        self.axes_inset = self.fig.add_axes(rect_fig_coords)
-        return self.axes_inset
+        pass
 
     def _get_rectangle_bounds(self, padding: float = 0.2) -> List[float]:
-        transformer = self.fig.transFigure.inverted()
-        display_coords = self.rectangle_patch.get_window_extent()
-        (xmin, ymin), (xmax, ymax) = transformer.transform(display_coords)
-        y_range = ymax - ymin
-        return [
-            xmin,
-            ymin + padding * y_range,
-            xmax - xmin,
-            ymax - ymin - 2 * padding * y_range,
-        ]
+        pass
 
     def draw(self):
-        self.ax.add_patch(self.rectangle_patch)
+        pass
 
     def __repr__(self) -> str:
         return f"SubplotCell(xy={self.xy}, row_idx={self.index[0]}, col_idx={self.index[1]})"  # noqa
@@ -251,33 +240,10 @@ class TextCell(TableCell):
         self.padding = padding
 
     def draw(self):
-        self.ax.add_patch(self.rectangle_patch)
-        self.set_text()
+        pass
 
     def set_text(self):
-        x, y = self.xy
-
-        if self.ha == "left":
-            x = x + self.padding * self.width
-        elif self.ha == "right":
-            x = x + (1 - self.padding) * self.width
-        elif self.ha == "center":
-            x = x + self.width / 2
-        else:
-            raise ValueError(
-                f"ha can be either 'left', 'center' or 'right'. You provided {self.ha}."
-            )
-
-        if self.va == "center":
-            y += self.height / 2
-        # because the yaxis is inverted we subtract a ratio of the padding
-        # if va is "bottom" and add it if it's "top"
-        elif self.va == "bottom":
-            y = y - self.padding * self.height
-        elif self.va == "top":
-            y = y - (1 - self.padding) * self.height
-
-        self.text = self.ax.text(x, y, str(self.content), **self.textprops)
+        pass
 
     def __repr__(self) -> str:
         return f"TextCell(xy={self.xy}, content={self.content}, row_idx={self.index[0]}, col_idx={self.index[1]})"  # noqa
@@ -310,9 +276,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            cell.rectangle_patch.set_alpha(*args)
-        return self
+        pass
 
     def set_color(self, *args) -> Sequence:
         """Sets the color for all cells of the Sequence and returns self.
@@ -320,9 +284,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            cell.rectangle_patch.set_color(*args)
-        return self
+        pass
 
     def set_facecolor(self, *args) -> Sequence:
         """Sets the facecolor for all cells of the Sequence and returns self.
@@ -330,9 +292,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            cell.rectangle_patch.set_facecolor(*args)
-        return self
+        pass
 
     def set_edgecolor(self, *args) -> Sequence:
         """Sets the edgecolor for all cells of the Sequence and returns self.
@@ -340,9 +300,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            cell.rectangle_patch.set_edgecolor(*args)
-        return self
+        pass
 
     def set_fill(self, *args) -> Sequence:
         """Sets the fill for all cells of the Sequence and returns self.
@@ -350,9 +308,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            cell.rectangle_patch.set_fill(*args)
-        return self
+        pass
 
     def set_hatch(self, *args) -> Sequence:
         """Sets the hatch for all cells of the Sequence and returns self.
@@ -360,9 +316,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            cell.rectangle_patch.set_hatch(*args)
-        return self
+        pass
 
     def set_linestyle(self, *args) -> Sequence:
         """Sets the linestyle for all cells of the Sequence and returns self.
@@ -370,9 +324,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            cell.rectangle_patch.set_linestyle(*args)
-        return self
+        pass
 
     def set_linewidth(self, *args) -> Sequence:
         """Sets the linewidth for all cells of the Sequence and returns self.
@@ -380,9 +332,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            cell.rectangle_patch.set_linewidth(*args)
-        return self
+        pass
 
     def set_fontcolor(self, *args) -> Sequence:
         """Sets the fontcolor for all cells texts of the Sequence and returns self.
@@ -390,10 +340,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            if hasattr(cell, "text"):
-                cell.text.set_color(*args)
-        return self
+        pass
 
     def set_fontfamily(self, *args) -> Sequence:
         """Sets the fontfamily for all cells texts of the Sequence and returns self.
@@ -401,10 +348,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            if hasattr(cell, "text"):
-                cell.text.set_fontfamily(*args)
-        return self
+        pass
 
     def set_fontsize(self, *args) -> Sequence:
         """Sets the fontsize for all cells texts of the Sequence and returns self.
@@ -412,10 +356,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            if hasattr(cell, "text"):
-                cell.text.set_fontsize(*args)
-        return self
+        pass
 
     def set_ha(self, *args) -> Sequence:
         """Sets the horizontal alignment for all cells texts of the Sequence and returns self.
@@ -423,10 +364,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            if hasattr(cell, "text"):
-                cell.text.set_ha(*args)
-        return self
+        pass
 
     def set_ma(self, *args) -> Sequence:
         """Sets the multialignment for all cells tests of the Sequence and returns self.
@@ -434,10 +372,7 @@ class Sequence:  # Row and Column can inherit from this
         Return:
             self[Sequence]: A Sequence of Cells
         """
-        for cell in self.cells:
-            if hasattr(cell, "text"):
-                cell.text.set_ma(*args)
-        return self
+        pass
 
 
 class Row(Sequence):
@@ -452,9 +387,7 @@ class Row(Sequence):
         Returns:
             Tuple[float, float]: Tuple of min and max x.
         """
-        return min([cell.xy[0] for cell in self.cells]), max(
-            [cell.xy[0] + cell.width for cell in self.cells]
-        )
+        pass
 
     def get_yrange(self) -> Tuple[float, float]:
         """Gets the yrange of the Row.
@@ -462,20 +395,19 @@ class Row(Sequence):
         Returns:
             Tuple[float, float]: Tuple of min and max y.
         """
-        cell = self.cells[0]
-        return cell.xy[1], cell.xy[1] + cell.height
+        pass
 
     @property
     def x(self) -> float:
-        return self.cells[0].xy[0]
+        pass
 
     @property
     def y(self) -> float:
-        return self.cells[0].xy[1]
+        pass
 
     @property
     def height(self) -> float:
-        return self.cells[0].height
+        pass
 
     def __repr__(self) -> str:
         return f"Row(cells={self.cells}, index={self.index})"
@@ -494,8 +426,7 @@ class Column(Sequence):
         Returns:
             Tuple[float, float]: Tuple of min and max x.
         """
-        cell = self.cells[0]
-        return cell.xy[0], cell.xy[0] + cell.width
+        pass
 
     def get_yrange(self) -> Tuple[float, float]:
         """Gets the yrange of the Column.
@@ -503,21 +434,19 @@ class Column(Sequence):
         Returns:
             Tuple[float, float]: Tuple of min and max y.
         """
-        return min([cell.xy[1] for cell in self.cells]), max(
-            [cell.xy[1] + cell.height for cell in self.cells]
-        )
+        pass
 
     @property
     def x(self) -> float:
-        return self.cells[0].xy[0]
+        pass
 
     @property
     def y(self) -> float:
-        return self.cells[0].xy[1]
+        pass
 
     @property
     def width(self) -> float:
-        return self.cells[0].width
+        pass
 
     def __repr__(self) -> str:
         return f"Column(cells={self.cells}, index={self.index})"
